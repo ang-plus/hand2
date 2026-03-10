@@ -6,7 +6,7 @@
 import { onMounted, ref, onBeforeUnmount } from 'vue';
 import * as echarts from 'echarts';
 
-const chartContainer = ref(null); // 获取图表容器，命名必须相同
+const chartContainer = ref(null); // 获取图表容器，chartContainer命名必须相同
 let chartInstance = null;
 
 const initChart = () => {
@@ -109,13 +109,13 @@ const handleResize = () => {
 };
 
 onMounted(() => {
-  initChart();
-  window.addEventListener('resize', handleResize);
+  initChart(); // 初始化图表
+  window.addEventListener('resize', handleResize); // 监听窗口大小变化，在onmouned监听，此时DOM已存在，echarts需要宽高数据
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', handleResize);
-  chartInstance && chartInstance.dispose();
+  window.removeEventListener('resize', handleResize); // 移除监听
+  chartInstance && chartInstance.dispose(); // 销毁图表实例
 });
 </script>
 
